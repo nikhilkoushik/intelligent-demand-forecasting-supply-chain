@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "forecast_origin": 1913,
+  "forecast_start": 1914,
+  "forecast_end": 1941,
+  "forecast_target": "observed_sales_units",
+  "policy_sha256": "7f6e805a25ae473b1b744ce974c85e9dd3063114c949e366e873e5a5c92e2a33",
+  "nominal_interval_coverage": 0.9,
+  "series_count": 30490,
+  "daily_forecast_rows": 853720,
+  "interval_rows": 91470,
+  "ml_series": 720,
+  "review_required_series": 250,
+  "training_seconds": 22.80791862498154,
+  "hybrid_execution_seconds": 0.446991207980318,
+  "full_ml_inference_seconds": 1.592152042023372,
+  "artifacts": {
+    "frozen_daily_forecasts.parquet": "e9a3ce14b744c8dbdf4ddd166fc8dd196c24826b545d63b7f29c0e45278ded5e",
+    "frozen_prediction_intervals.parquet": "ae10821be4d5dc89d01d1c44cd9308c29b87a4b248c358f3483c54ada9bcb91f",
+    "calibration_parameters.csv": "835aad99a4772302b6db04b0b34b5c3accb9d7e596279eaffe33f6c040bb07f7",
+    "global_lightgbm.txt": "3ef0d597ececd2db2b14b790443611215298e5549ef59cd4602e74b25fbd3b7f",
+    "series_catalog.parquet": "5906f3cbdaf2f3f4165f1da02e98f46f80308037d1789f36d5d70bc93bf55b8c"
+  }
+}
