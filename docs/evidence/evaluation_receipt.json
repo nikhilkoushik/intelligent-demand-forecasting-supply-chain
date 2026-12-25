@@ -1,0 +1,17 @@
+{
+  "forecast_manifest_sha256": "a8d37e94baec21d62475a26846e3d084e542fdd0e624a48c8ba420758f7a5217",
+  "evaluation_source_sha256": "4b4a47c44c38380d2a9168216fea8c9ff2f31b1ddb772f8a0995952a038b8aa0",
+  "historical_content_parity": true,
+  "forecast_start": 1914,
+  "forecast_end": 1941,
+  "actual_observations": 853720,
+  "models_evaluated": [
+    "hybrid",
+    "global_lightgbm",
+    "tsb",
+    "mean_28"
+  ],
+  "retraining_performed": false,
+  "metrics_sha256": "28c57a1df0af5cc655c975292d9d0e4c28cb13077152b2c3ee7ff3f6f73a505f",
+  "interval_metrics_sha256": "083b9fd1509efb70fc7f01bdd502de5ee11e0f6290a10a88e7e0656f30c2eb8e"
+}
