@@ -42,9 +42,20 @@ KEYS = [
 ]
 
 
-def load_development_data():
+def load_development_data(
+    last_day=None,
+    calendar_end=None,
+    include_metadata=False,
+):
 
-    last_day = max(ORIGINS) + HORIZON
+    if last_day is None:
+        last_day = max(ORIGINS) + HORIZON
+
+    if not 1 <= last_day <= 1913:
+        raise ValueError("Sales history cutoff violation")
+
+    if calendar_end is None:
+        calendar_end = last_day
 
     days = [
         f"d_{i}"
@@ -119,7 +130,12 @@ def load_development_data():
     if not raw_calendar.index.is_unique:
         raise ValueError("Duplicate calendar days")
 
-    raw_calendar = raw_calendar.loc[days]
+    calendar_days = [
+        f"d_{i}"
+        for i in range(1, calendar_end + 1)
+    ]
+
+    raw_calendar = raw_calendar.loc[calendar_days]
 
     calendar = np.column_stack([
         raw_calendar["wday"],
@@ -129,6 +145,9 @@ def load_development_data():
             | raw_calendar["event_name_2"].notna()
         ).astype(int),
     ]).astype(np.float32)
+
+    if include_metadata:
+        return sales, codes, calendar, metadata
 
     return sales, codes, calendar
 
