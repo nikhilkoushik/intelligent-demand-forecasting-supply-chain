@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "1.0.0",
+  "objective": "minimize_28_day_sales_wape",
+  "development_origins": [
+    1773,
+    1801,
+    1829,
+    1857
+  ],
+  "minimum_ml_improvement_pp": 1.0,
+  "minimum_ml_fold_wins": 3,
+  "calibration_origin": 1885,
+  "final_evaluation_origin": 1913,
+  "final_evaluation_start": 1914,
+  "final_evaluation_end": 1941,
+  "development_metrics_sha256": "93128e20cebfbf53076421f7c3b0e2972b389f6f236a62ecd2a51f803908a168",
+  "forecast_target": "observed_sales_units",
+  "automatic_inventory_actions": false,
+  "routes": {
+    "smooth": {
+      "selected_model": "tsb",
+      "best_statistical_model": "tsb",
+      "statistical_wape": 22.15080729170723,
+      "ml_wape": 20.305207288472015,
+      "ml_improvement_pp": 1.8456000032352158,
+      "ml_fold_wins": 2,
+      "review_required": false,
+      "reason": "statistical_model_preferred"
+    },
+    "erratic": {
+      "selected_model": "global_lightgbm",
+      "best_statistical_model": "croston_sba",
+      "statistical_wape": 29.664547743414325,
+      "ml_wape": 27.61475438580685,
+      "ml_improvement_pp": 2.0497933576074736,
+      "ml_fold_wins": 4,
+      "review_required": false,
+      "reason": "ml_improvement_gate_passed"
+    },
+    "intermittent": {
+      "selected_model": "mean_28",
+      "best_statistical_model": "mean_28",
+      "statistical_wape": 36.7942266326537,
+      "ml_wape": 36.53705327781932,
+      "ml_improvement_pp": 0.25717335483437864,
+      "ml_fold_wins": 3,
+      "review_required": false,
+      "reason": "statistical_model_preferred"
+    },
+    "lumpy": {
+      "selected_model": "tsb",
+      "best_statistical_model": "tsb",
+      "statistical_wape": 40.73857368022152,
+      "ml_wape": 39.37998311445175,
+      "ml_improvement_pp": 1.3585905657697737,
+      "ml_fold_wins": 2,
+      "review_required": false,
+      "reason": "statistical_model_preferred"
+    },
+    "short_observed_history": {
+      "selected_model": "tsb",
+      "review_required": true,
+      "reason": "insufficient_sales_evidence"
+    },
+    "insufficient_evidence": {
+      "selected_model": "seasonal_naive_7",
+      "review_required": true,
+      "reason": "insufficient_sales_evidence"
+    },
+    "no_recent_sales": {
+      "selected_model": "mean_28",
+      "review_required": true,
+      "reason": "insufficient_sales_evidence"
+    },
+    "no_observed_sales": {
+      "selected_model": "mean_28",
+      "review_required": true,
+      "reason": "insufficient_sales_evidence"
+    }
+  }
+}
